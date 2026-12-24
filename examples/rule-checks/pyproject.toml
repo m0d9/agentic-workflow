@@ -1,0 +1,23 @@
+[project]
+name = "rule-checks"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["fastapi", "httpx", "pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["S101"]  # assert is how pytest tests
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "tests"]
+
+[tool.mypy]
+strict = true
+files = ["app", "tests"]
+warn_unused_ignores = false  # the openai import is ignored only when the SDK is absent
